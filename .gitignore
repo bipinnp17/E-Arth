@@ -1,0 +1,18 @@
+# Node.js dependencies
+node_modules/
+**/node_modules/
+
+#environment variables and secrets
+.env
+.env.*
+!.env.example
+
+#logs
+*.log
+
+#operating system files
+.DS_Store
+Thumbs.db
+
+#editor files
+.vscode/

@@ -626,6 +626,8 @@ body.viewer-open{
     background-color: #0d161a;
     border-top: 2px solid #edb43aa3;
     border-bottom: 1px solid #c1a92e69;
+    border-left: 1px dashed #aa9b64;
+    border-right: 1px dashed #aa9b64;
     
 }
 .about-container {

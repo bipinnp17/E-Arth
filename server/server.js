@@ -19,7 +19,7 @@ const PORT =process.env.PORT || 5000;
 const allowedOrigins = [
     "http://127.0.0.1:3000",
     "http://localhost:3000",
-    "https://e-arth.netlify.app",
+    "https://e-arth17.netlify.app",
     "https://6ae6365a5778dc0f6a72310a--e-arth.netlify.app"
 ];
 

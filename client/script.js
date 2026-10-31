@@ -1,7 +1,7 @@
 
 
-// gallery filters and dynamic artworks
-const API_BASE_URL = "https://e-arth-backend.onrender.com";
+// Gallery filters and dynamic artworks
+const API_BASE = "https://e-arth-backend.onrender.com/api";
 
 const galleryContainer = document.querySelector(".gallery-container");
 const filterButtons = document.querySelectorAll(".filter-btn");

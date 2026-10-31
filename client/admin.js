@@ -1,5 +1,4 @@
-
-const API_BASE = "http://localhost:5000/api";
+const API_BASE = "https://e-arth-backend.onrender.com/api";
 
 const statsElements = {
     total: document.getElementById("stat-total"),

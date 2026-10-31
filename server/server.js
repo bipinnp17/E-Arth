@@ -16,9 +16,21 @@ dotenv.config();
 const app = express();
 const PORT =process.env.PORT || 5000;
 
-//middleware for reading JSON reqs
+const allowedOrigins = [
+    "http://127.0.0.1:3000",
+    "http://localhost:3000",
+    "https://e-arth.netlify.app",
+    "https://6ae6365a5778dc0f6a72310a--e-arth.netlify.app"
+];
+
 app.use(cors({
-    origin: "http://127.0.0.1:3000"
+    origin: function (origin, callback) {
+        if (!origin || allowedOrigins.includes(origin)) {
+            callback(null, true);
+        } else {
+            callback(new Error("Not allowed by CORS"));
+        }
+    }
 }));
 app.use(express.json());
 app.use("/api/admin", adminArtworkRoutes);

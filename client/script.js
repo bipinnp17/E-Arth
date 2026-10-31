@@ -1,6 +1,7 @@
 
 
 // gallery filters and dynamic artworks
+const API_BASE_URL = "https://e-arth-backend.onrender.com";
 
 const galleryContainer = document.querySelector(".gallery-container");
 const filterButtons = document.querySelectorAll(".filter-btn");
@@ -21,7 +22,7 @@ async function loadPublicArtworks() {
     if (showMoreButton) showMoreButton.hidden = true;
     galleryContainer.textContent = "Loading artworks...";
     try {
-        const response = await fetch("http://localhost:5000/api/artworks");
+        const response = await fetch(`${API_BASE}/artworks`);
         const result = await response.json();
 
         if (!response.ok || !result.success) {
@@ -347,7 +348,7 @@ async function loadArtworkLikeStatus(artworkId) {
         const token = sessionStorage.getItem("earthToken");
 
         const response = await fetch(
-            `http://localhost:5000/api/likes/${artworkId}`,
+            `${API_BASE}/likes/${artworkId}`,
             {
                 headers: token
                     ? { Authorization: `Bearer ${token}` }
@@ -407,7 +408,7 @@ likeButton?.addEventListener("click", async () => {
 
     try {
         const response = await fetch(
-            `http://localhost:5000/api/likes/${artworkId}`,
+            `${API_BASE}/likes/${artworkId}`,
             {
                 method: wasLiked ? "DELETE" : "POST",
                 headers: {
@@ -452,7 +453,7 @@ async function loadArtworkComments(artworkId) {
 
     try {
         const response = await fetch(
-            `http://localhost:5000/api/comments/${artworkId}`
+            `${API_BASE}/comments/${artworkId}`
         );
 
         const result = await response.json();
@@ -568,7 +569,7 @@ async function deleteArtworkComment(commentId, artworkId, button) {
 
     try {
         const response  = await fetch(
-            `http://localhost:5000/api/comments/${commentId}`,
+            `${API_BASE}/comments/${commentId}`,
             {
                 method: "DELETE",
                 headers: {
@@ -636,7 +637,7 @@ commentForm?.addEventListener("submit", async (event) => {
 
     try {
         const response = await fetch(
-            `http://localhost:5000/api/comments/${currentArtworkId}`,
+            `${API_BASE}/comments/${currentArtworkId}`,
             {
                 method: "POST",
                 headers: {
@@ -939,8 +940,8 @@ authForm?.addEventListener("submit", async (event) => {
 
     const endpoint =
         authMode === "signup"
-            ? "http://localhost:5000/api/auth/register"
-            : "http://localhost:5000/api/auth/login";
+            ? `${API_BASE}/auth/register`
+            : `${API_BASE}/auth/login`;
 
     authSubmit.disabled = true;
     authSubmit.textContent =
@@ -1200,7 +1201,7 @@ artworkSubmitForm?.addEventListener("submit", async function (event) {
         imageFormData.append("image", imageFile);
 
         const uploadResponse = await fetch(
-            "http://localhost:5000/api/artworks/upload",
+            `${API_BASE}/artworks/upload`,
             {
                 method: "POST",
                 headers: {
@@ -1230,7 +1231,7 @@ artworkSubmitForm?.addEventListener("submit", async function (event) {
         artworkSubmitButton.textContent = "Submitting for review...";
 
         const submissionResponse = await fetch(
-            "http://localhost:5000/api/artworks",
+            `${API_BASE}/artworks`,
             {
                 method: "POST",
                 headers: {
@@ -1286,7 +1287,7 @@ async function loadMyArtworks() {
 
     try {
         const response = await fetch(
-            "http://localhost:5000/api/artworks/my",
+            `${API_BASE}/artworks/my`,
             {
                 headers: {
                     Authorization: `Bearer ${token}`
@@ -1346,7 +1347,7 @@ async function loadCommunityMembers() {
 
     try {
         const response = await fetch(
-            "http://localhost:5000/api/users/community"
+            `${API_BASE}/users/community`
         );
 
         if (!response.ok) {

@@ -838,11 +838,21 @@ const authUsername = document.getElementById("auth-username");
 const authEmail = document.getElementById("auth-email");
 const authPassword = document.getElementById("auth-password");
 const authMessage = document.getElementById("auth-message");
+const otpGroup = document.getElementById("otp-group");
+const authOTP = document.getElementById("auth-otp");
+const verifyOTPBtn = document.getElementById("verify-otp-btn");
+const resendOTPBtn = document.getElementById("resend-otp-btn");
+
 const authSubmit = document.getElementById("auth-submit");
+const authSwitch = document.querySelector(".auth-switch");
 const authSwitchText = document.getElementById("auth-switch-text");
 const authSwitchBtn = document.getElementById("auth-switch-btn");
 
+const authPasswordGroup = authPassword.closest("div");
+
 let authMode = "login";
+let isVerifyingOTP = false;
+let pendingVerificationEmail = "";
 let previousAuthFocus = null;
 
 function openAuthModal(mode = "login") {
@@ -877,6 +887,20 @@ function setAuthMode(mode) {
 
     authForm.reset();
     authMessage.textContent = "";
+    isVerifyingOTP = false;
+    pendingVerificationEmail = "";
+    otpGroup.hidden = true;
+    authOTP.value = "";
+    authOTP.required = false;
+
+    authEmail.disabled = false;
+    authPasswordGroup.hidden = false;
+    authPassword.required = true;
+
+    authSubmit.hidden = false;
+    authSwitch.hidden = false;
+
+
     authUsername.required = mode === "signup";
     usernameGroup.hidden = mode !== "signup";
 
@@ -963,16 +987,31 @@ authForm?.addEventListener("submit", async (event) => {
         }
 
         if (authMode === "signup") {
+            isVerifyingOTP = true;
+            pendingVerificationEmail = email;
+
+            authTitle.textContent = "Verify Your Email";
+            authDescription.textContent =
+                `We sent a 6-digit verification code to ${email}`;
+            
+            authEmail.disabled = true;
+
+            usernameGroup.hidden = true;
+            authPasswordGroup.hidden = true;
+            authPassword.required = false;
+
+            otpGroup.hidden = false;
+            authOTP.required = true;
+            authOTP.value = "";
+
+            authSubmit.hidden = true;
+            authSwitch.hidden = true;
+
             authMessage.style.color = "#86efac";
             authMessage.textContent =
-                "Account created successfully! Please log in.";
-
-            setAuthMode("login");
-            authMessage.style.color = "#86efac";
-            authMessage.textContent =
-                "Account created successfully! Please log in.";
-
-            authEmail.value = email;
+                "Verification code sent! Please check your email.";
+            
+            authOTP.focus();
             return;
         }
 
@@ -1002,6 +1041,102 @@ authForm?.addEventListener("submit", async (event) => {
     }
 });
 
+verifyOTPBtn?.addEventListener("click", async () => {
+    const otp = authOTP.value.trim();
+
+    if (!/^\d{6}$/.test(otp)) {
+        authMessage.style.color = "#fca5a5";
+        authMessage.textContent = "Please enter a valid 6-digit code.";
+        return;
+    }
+
+    verifyOTPBtn.disabled = true;
+    verifyOTPBtn.textContent = "Verifying...";
+
+    try {
+        const response = await fetch(`${API_BASE}/auth/verify-otp`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email: pendingVerificationEmail,
+                otp
+            })
+        });
+
+        const result = await response.json();
+        
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "OTP verification failed.");
+        }
+
+        const verifiedEmail = pendingVerificationEmail;
+
+        authMessage.style.color = "#86efac";
+        authMessage.textContent = "Email verified successfully! You can now log in.";
+
+        setAuthMode("login");
+        authEmail.value = verifiedEmail;
+        
+        authMessage.style.color = "#86efac";
+        authMessage.textContent = "Email verified successfully! Please log in.";
+
+    } catch (error) {
+        authMessage.style.color = "#fca5a5";
+        authMessage.textContent =
+            error.message || "Unable to verify OTP.";
+    } finally {
+        verifyOTPBtn.disabled = false;
+        verifyOTPBtn.textContent = "Verify Email";
+
+    }
+});
+
+resendOTPBtn?.addEventListener("click", async () => {
+    if (!pendingVerificationEmail) {
+        authMessage.style.color = "#fca5a5";
+        authMessage.textContent = "No pending email verification found.";
+        return;
+    }
+
+    resendOTPBtn.disabled = true;
+    resendOTPBtn.textContent = "Sending...";
+
+    try {
+        const response = await fetch(`${API_BASE}/auth/resend-otp`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                email: pendingVerificationEmail
+            })
+        });
+
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error(result.message || "Unable to resend OTP.");
+        }
+
+        authMessage.style.color = "#86efac";
+        authMessage.textContent =
+            result.message || "A new OTP has been sent to your email.";
+
+        authOTP.value = "";
+        authOTP.focus();
+
+    } catch (error) {
+        authMessage.style.color = "#fca5a5";
+        authMessage.textContent =
+            error.message || "Unable to resend OTP.";
+
+    } finally {
+        resendOTPBtn.disabled = false;
+        resendOTPBtn.textContent = "Resend OTP";
+    }
+});
 //update authentication navbar*/
 
 function updateAuthNavbar() {

@@ -415,7 +415,7 @@
                     </button>
                 </form>
                 <div class="my-artworks-section">
-                    <h3>My Submissions</h3>
+                    <h3>Your Submissions</h3>
                     <p>Track the review status of your submitted artworks.</p>
                     <div id="my-artworks-list">
                         <p>Log in to view your submissions.</p>
@@ -562,6 +562,25 @@
                     <label for="auth-password">Password</label>
                     <input type="password" id="auth-password" name="password" autocomplete="current-password"
                         minlength="8" required>
+                </div>
+                <div id="otp-group" hidden>
+                    <label for="auth-otp">Email Verification Code</label>
+
+                    <input type="text"
+                        id="auth-otp"
+                        name="otp"
+                        placeholder="Enter 6-digit OTP"
+                        maxlength="6"
+                        inputmode="numeric"
+                        autocomplete="one-time-code"
+                        >
+                        <button type="button" id="verify-otp-btn">
+                            Verify Email
+                        </button>
+                        <button type="button" id="resend-otp-btn">
+                            Resend OTP
+
+                        </button>
                 </div>
 
                 <p id="auth-message" role="status" aria-live="polite"></p>

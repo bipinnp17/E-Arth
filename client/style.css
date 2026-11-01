@@ -786,6 +786,8 @@ body.viewer-open{
     padding: 100px 8%;
     background: #11181a;
     text-align: center;
+    border-top: 2px solid #edb43aa3;
+    border-radius: 15px;
 }
 .contact-container{
     max-width: 800px;
@@ -2433,4 +2435,43 @@ header {
         padding: 8px 10px;
         font-size: 0.8rem;
     }
+}
+
+/* OTP verification buttons */
+#verify-otp-btn,
+#resend-otp-btn {
+    padding: 11px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#verify-otp-btn {
+    background: #8b5cf6;
+    color: #ffffff;
+    border: 1px solid #8b5cf6;
+}
+
+#verify-otp-btn:hover {
+    background: #7c3aed;
+    border-color: #7c3aed;
+}
+
+#resend-otp-btn {
+    background: transparent;
+    color: #c4b5fd;
+    border: 1px solid #8b5cf6;
+}
+
+#resend-otp-btn:hover {
+    background: rgba(139, 92, 246, 0.15);
+    color: #ffffff;
+}
+
+#verify-otp-btn:disabled,
+#resend-otp-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }

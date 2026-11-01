@@ -72,6 +72,8 @@ header{
         #0f0f17,
         #24163d
     );
+    border-bottom: 2px solid #f2c253a3;
+    border-radius: 15px;
 }
 .hero-content {
     max-width: 800px;
@@ -100,17 +102,21 @@ header{
 /*Button*/
 
 .btn {
-    display: inline-block;
-    background-color: #5b078c;
-    color: #ffffff;
-    padding: 14px 30px;
-    border-radius: 8px;
-    font-weight: bold;
-    transition: 0.3s ease;
+    grid-column: 1 / -1;
+    padding: 15px 20px;
+    color: #fff;
+    margin-right: 10px;
+    background: linear-gradient(135deg, #903aed, #9321b6);
+    border: 1px solid rgba(253, 235, 181, 0.35);
+    border-radius: 11px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
 }
 .btn:hover {
-    background-color: #8640b8;
-    transform: translateY(-3px);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(171, 58, 237, 0.3);
 }
 /* common section styles*/
 
@@ -626,8 +632,8 @@ body.viewer-open{
     background-color: #0d161a;
     border-top: 2px solid #edb43aa3;
     border-bottom: 1px solid #c1a92e69;
-    border-left: 1px dashed #aa9b6482;
-    border-right: 1px dashed #aa9b6482;
+    border-radius: 15px;
+
     
 }
 .about-container {
@@ -719,19 +725,22 @@ body.viewer-open{
 }
 /*about btn*/
 .about-btn{
-    display: inline-block;
-    padding: 13px 24px;
-    border-radius: 8px;
-    background-color: #5b078c;
-    color: #ffffff;
-    text-decoration: none;
-    font-weight: 600;
-    transition: 0.3s ease;
+    grid-column: 1 / -1;
+    width: 190px;
+    padding: 15px 20px;
+    color: #fff;
+    background: linear-gradient(135deg, #903aed, #9321b6);
+    border: 1px solid rgba(253, 235, 181, 0.35);
+    border-radius: 11px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
 }
 
 .about-btn:hover {
-    background-color: #9846c7;
-    transform: translateY(-3px);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(171, 58, 237, 0.3);
 }
 
 /*responsive about*/
@@ -805,17 +814,19 @@ body.viewer-open{
     display: inline-block;
     padding: 14px 28px;
     margin-bottom: 35px;
-    background: #5b078c;
-    color: #ffffff;
-    text-decoration: none;
-    font-weight: 600;
-    border-radius: 8px;
-    transition: background 0.3s ease, transform 0.3s ease;
+    color: #fff;
+    background: linear-gradient(135deg, #903aed, #9321b6);
+    border: 1px solid rgba(253, 235, 181, 0.35);
+    border-radius: 11px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
 }
 
 .contact-btn:hover{
-    background: #8339a5;
-    transform: translateY(-3px)
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(171, 58, 237, 0.3);
 }
 
 /*social-links*/

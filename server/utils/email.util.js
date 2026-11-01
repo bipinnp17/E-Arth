@@ -1,28 +1,42 @@
 
-import { Resend } from 'resend';
-
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export const sendOTPEmail = async (email, otp) => {
-  const { data, error } = await resend.emails.send({
-    from: 'E-Arth <onboarding@resend.dev>',
-    to: [email],
-    subject: 'Your E-Arth Verification Code',
-    html: `
-      <div style="font-family: Arial, sans-serif; max-width: 500px; margin: auto;">
-        <h2>Welcome to E-Arth!</h2>
-        <p>Use the following verification code to complete your registration:</p>
-        <h1 style="letter-spacing: 8px;">${otp}</h1>
-        <p>This code will expire shortly. Do not share it with anyone.</p>
-        <p>Thank you,<br>E-Arth Team</p>
-      </div>
-    `,
-  });
+  const response = await fetch(
+    'https://api.brevo.com/v3/smtp/email',
+    {
+      method: 'POST',
+      headers: {
+        'accept': 'application/json',
+        'api-key': process.env.BREVO_API_KEY,
+        'content-type': 'application/json',
+      },
+      body: JSON.stringify({
+        sender: {
+          name: 'E-Arth',
+          email: process.env.BREVO_SENDER_EMAIL,
+        },
+        to: [{ email }],
+        subject: 'Your E-Arth Verification Code',
+        htmlContent: `
+          <div style="font-family: Arial, sans-serif; max-width: 500px; margin: auto;">
+            <h2>Welcome to E-Arth!</h2>
+            <p>Use this verification code to complete your registration:</p>
+            <h1 style="letter-spacing: 8px;">${otp}</h1>
+            <p>This code will expire shortly. Do not share it with anyone.</p>
+            <p>Thank you,<br>E-Arth Team</p>
+          </div>
+        `,
+      }),
+    }
+  );
 
-  if (error) {
-    console.error('Resend email error:', error);
-    throw new Error(error.message || 'Unable to send verification email.');
+  const result = await response.json();
+
+  if (!response.ok) {
+    console.error('Brevo email error:', result);
+    throw new Error(
+      result.message || 'Unable to send verification email.'
+    );
   }
 
-  return data;
+  return result;
 };

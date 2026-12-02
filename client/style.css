@@ -1109,10 +1109,10 @@ body::before {
     width: 100%;
 }
 .logo-container img{
-    width: clamp(50px, 60vw, 350px);
+    width: clamp(100px, 30vw, 300px);
     height: auto;
     object-fit: contain;
-    margin-bottom: 30px;
+    margin-bottom: 125px;
     transition: filter 0.3s ease;
 
 }
@@ -1130,6 +1130,7 @@ body::before {
     .hero {
         background: rgba(15, 15, 23, 0.25);
     }
+    
 }
 
 /*Artwork comment section*/

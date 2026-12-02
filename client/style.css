@@ -1025,36 +1025,43 @@ body.viewer-open{
     }
 }
 
-/*background image*/
 
-body{
-    background-color: #5a309a;
-    background-image: 
-    linear-gradient(
-        rgba(0, 0, 0, 0.598),
-        rgba(7, 6, 11, 0.769)
-    ),
-    url("images/Background.png");
-    background-position: top center;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
+/* Background image with bluring and darkening */
 
-    
+body {
+    background: #0e0e16;
 }
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -8px;
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.65),
+            rgba(7, 6, 11, 0.75)
+        ),
+        url("images/Background.png") center top / cover no-repeat;
+
+    filter: blur(3px);
+    z-index: -1;
+    pointer-events: none;
+}
+
 .hero,
 .about-section,
 .contact-section,
-.footer{
+.footer {
     background-color: transparent;
 }
 
 .about-section,
-.contact-section{
-    background-color: rgba(18, 18, 28, 0.65);
+.contact-section {
+    background-color: rgba(18, 18, 28, 0.35);
 }
-.footer{
-    background-color: rgba(14, 14,22,0.85);
+
+.footer {
+    background-color: rgba(14, 14, 22, 0.65);
 }
 
 @media (max-width: 768px){

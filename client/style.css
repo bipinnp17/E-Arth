@@ -81,6 +81,7 @@ header{
 
 }
 .greeting {
+    margin-top: 50px;
     font-family:Georgia, 'Times New Roman', Times, serif;
     color: #d0c419;
     font-size: 20px;
@@ -103,6 +104,7 @@ header{
 /*Button*/
 
 .btn {
+    
     grid-column: 1 / -1;
     padding: 15px 20px;
     color: #fff;
@@ -137,6 +139,9 @@ section p{
 #about p{
     max-width: 750px;
     color: #c4c4d4;
+}
+.hero-btns {
+    margin-top: 30px;
 }
 
 /*Gallery Section*/
@@ -478,29 +483,27 @@ body.viewer-open{
 }
 
 .hero h1{
+    border-top: 1.5px solid #fde44330;
+    border-bottom: 1.5px solid #fde4432c;
     max-width: 900px;
-    font-size: clamp(38px, 6vw, 72px);
+    
+    font-size: clamp(26px, 4.5vw, 55px);
     line-height: 1.12;
     font-weight: 800;
     letter-spacing: -1.5px;
-    margin-bottom: 22px;
+    margin: auto;
    
 
 }
 
 .highlight{
+    
     color: #fded43;
 }
 
-.hero-description{
-    max-width: 900px;
-    color:#efece0;
-    font-size: 17px;
-    line-height: 1.8;
-    margin-bottom: 30px;
-}
 
 .hero-buttons {
+
     display: flex;
     flex-wrap: wrap;
     gap: 15px;
@@ -624,6 +627,7 @@ body.viewer-open{
     text-align: center;
 }
 .hero-buttons{
+    
     justify-content: center;
 }
 
@@ -1112,7 +1116,7 @@ body::before {
     width: clamp(100px, 30vw, 300px);
     height: auto;
     object-fit: contain;
-    margin-bottom: 125px;
+    margin-bottom: 70px;
     transition: filter 0.3s ease;
 
 }

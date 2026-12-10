@@ -1029,6 +1029,7 @@ authForm?.addEventListener("submit", async (event) => {
         closeAuthModal();
 
         updateAuthNavbar();
+        loadCommunityMembers();
         console.log("Logged in successfully.");
 
     } catch (error) {
@@ -1208,6 +1209,7 @@ function updateAuthNavbar() {
         .addEventListener("click", () => {
             sessionStorage.removeItem("earthToken");
             sessionStorage.removeItem("earthUser");
+            loadCommunityMembers();
 
             const badge = document.getElementById("message-notification-badge");
 
@@ -1222,6 +1224,7 @@ function updateAuthNavbar() {
 }
 updateAuthNavbar();
 loadUnreadMessageCount();
+loadCommunityMembers();
 
 //delete confirmation
 

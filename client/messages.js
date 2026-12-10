@@ -4,8 +4,8 @@ const currentUser = JSON.parse(sessionStorage.getItem("earthUser"));
 if (!token || !currentUser) {
   window.location.href = "index.html";
 }
-const API_URL = "http://localhost:5000/api";
-const socket = io("http://localhost:5000", {
+const API_URL = "https://e-arth-backend.onrender.com/api";
+const socket = io("https://e-arth-backend.onrender.com", {
     auth: {
         token: token
     }
@@ -143,7 +143,7 @@ async function loadConversations() {
               `[data-conversation-id = "${selectedConversationId}"]`
             );
             conversationItem?.classList.add("active");
-            
+
           }
         }
       }

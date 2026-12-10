@@ -1480,6 +1480,9 @@ async function loadCommunityMembers() {
 
     if (!memberCount || !memberList) return;
 
+    const token = sessionStorage.getItem("earthToken");
+    const currentUser = JSON.parse(sessionStorage.getItem("earthUser") || "null");
+
     try {
         const response = await fetch(
             `${API_BASE}/users/community`
@@ -1528,6 +1531,47 @@ async function loadCommunityMembers() {
             role.textContent = user.role === "admin" ? "Administrator" : "Member";
             info.append(name, role);
             member.append(avatar, info);
+            if (
+                token && 
+                currentUser &&
+                String(user._id) !== String(currentUser.id) &&
+                user.role !== "admin"
+            ) {
+                const messageButton = document.createElement("button");
+                messageButton.className = "community-message-btn";
+                messageButton.textContent = "Message";
+
+                member.appendChild(messageButton);
+
+                messageButton.addEventListener("click", async () => {
+                    try {
+                        const response = await fetch(`${API_BASE}/messages/conversation`, {
+                            method: "POST",
+                            headers: {
+                                "Content-Type": "application/json",
+                                Authorization: `Bearer ${token}`
+                            },
+                            body: JSON.stringify({
+                                recipientId: user._id
+                            })
+                        });
+
+                        const result = await response.json();
+
+                        if (!result.success) {
+                            alert(result.message || "Unable to open conversation.");
+                            return;
+                        }
+                        window.location.href = `messages.html?conversation=${result.conversation._id}`;
+
+                    } catch (error) {
+                        console.error("Error starting conversation:", error);
+                        alert("Something went wrong while opening the conversation.");
+
+                    }
+                });
+
+            }
 
             if (user.role === "admin") {
                 const badge = document.createElement("span");
@@ -1553,5 +1597,4 @@ async function loadCommunityMembers() {
     }
 }
 loadCommunityMembers();
-
 

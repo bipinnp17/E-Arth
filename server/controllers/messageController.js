@@ -117,6 +117,18 @@ export const getMessages = async (req, res) => {
             });
         }
 
+        await Message.updateMany(
+            {
+                conversation: conversationId,
+                sender: { $ne: currentUserId },
+                readBy: { $ne: currentUserId }
+            },
+            {
+                $addToSet: { readBy: currentUserId }
+            }
+        );
+
+
         const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
         const limit = 30;
         const skip = (page - 1) * limit;
@@ -227,4 +239,37 @@ export const sendMessage = async (req, res) => {
         });
     }
     
+};
+
+export const getUnreadCount = async (req, res) => {
+    try {
+        const currentUserId = req.user.id;
+
+        const conversations = await Conversation.find({
+            participants: currentUserId
+        }).select("_id");
+
+        const conversationIds = conversations.map(
+            (conversation) => conversation._id
+        );
+
+        const unreadCount = await Message.countDocuments({
+            conversation: { $in: conversationIds },
+            sender: { $ne: currentUserId },
+            readBy: { $ne: currentUserId }
+        });
+
+        return res.status(200).json({
+            success: true,
+            unreadCount
+
+        });
+    } catch (error) {
+        console.error("Get Unread Count Error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Server error while fetching unread count."
+        });
+    }
 };

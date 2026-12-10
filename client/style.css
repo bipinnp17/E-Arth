@@ -2372,6 +2372,29 @@ header {
     overscroll-behavior: contain;
     padding-right: 8px;
 }
+/*scrollbar */
+.community-member-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.community-member-list::-webkit-scrollbar-track {
+    background: rgba(25, 18, 40, 0.4);
+    border-radius: 10px;
+}
+
+.community-member-list::-webkit-scrollbar-thumb {
+    background: rgba(145, 105, 190, 0.55);
+    border-radius: 10px;
+}
+
+.community-member-list::-webkit-scrollbar-thumb:hover {
+    background: rgba(180, 140, 215, 0.7);
+}
+
+.community-member-list {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(145, 105, 190, 0.55) rgba(25, 18, 40, 0.4);
+}
 
 .community-member {
     display: flex;
@@ -2421,6 +2444,23 @@ header {
     color: #b9b3c6;
     font-size: 0.78rem;
     font-weight: 600;
+}
+
+.community-message-btn {
+    padding: 7px 14px;
+    background: rgba(45, 25, 65, 0.45);
+    color: #e6b94a;
+    border: 1px solid rgba(230, 185, 74, 0.5);
+    border-radius: 19px;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.community-message-btn:hover {
+    background: rgba(55, 35, 75, 0.55);
+    border-color: rgba(230, 185, 74, 0.7);
+    box-shadow: 0 0 5px rgba(230, 185, 74, 0.12);
 }
 
 @media (max-width: 480px) {
@@ -2933,4 +2973,68 @@ header {
 
 .messages-page .chat-panel .message-form {
     margin-bottom: 0;
+}
+
+
+.floating-message-btn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+
+    width: 55px;
+    height: 55px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(35, 20, 55, 0.45);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    color: #5b2a86;
+    border: 1px solid #e6b94a;
+    border-radius: 50%;
+
+    font-size: 23px;
+    text-decoration: none;
+
+    box-shadow: 0 0 8px rgba(230, 185, 74, 0.15);
+    z-index: 1000;
+
+    transition: all 0.3s ease;
+}
+
+.floating-message-btn:hover {
+    transform: scale(1.05);
+
+    color: #7b3caf;
+    border-color: #ffd76a;
+
+    box-shadow:
+        0 0 12px rgba(255, 215, 106, 0.215),
+        0 0 25px rgba(255, 215, 106, 0.185);
+}
+
+.message-notification-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+
+    display: none;
+    align-items: center;
+    justify-content: center;
+
+    background: #e53935;
+    color: white;
+
+    border: 2px solid #21172d;
+    border-radius: 50%;
+
+    font-size: 11px;
+    font-weight: bold;
 }

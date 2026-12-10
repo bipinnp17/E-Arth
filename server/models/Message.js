@@ -17,7 +17,13 @@ const messageSchema = new mongoose.Schema(
             required: true,
             trim: true, 
             maxlength: 2000
-        }
+        },
+        readBy: [
+            {
+                type: mongoose.Schema.Types.ObjectId,
+                ref: "User"
+            }
+        ],
 
     },
     {

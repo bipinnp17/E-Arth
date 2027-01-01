@@ -42,6 +42,9 @@ export default function AuthModal() {
               {" Resend OTP "}
             </button>
           </div>
+          <label className="remember">
+            <input type="checkbox" id="auth-remember" /> Remember me
+          </label>
           <p id={"auth-message"} role={"status"} aria-live={"polite"} />
           <button type={"submit"} id={"auth-submit"}>
             {" Login "}

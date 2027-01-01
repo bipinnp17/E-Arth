@@ -83,7 +83,7 @@ header{
 .greeting {
     margin-top: 50px;
     font-family:Georgia, 'Times New Roman', Times, serif;
-    color: #d0c419;
+    color: #d0a819;
     font-size: 20px;
     margin-bottom: 15px;
 
@@ -498,7 +498,7 @@ body.viewer-open{
 
 .highlight{
     
-    color: #fded43;
+    color: #fdd243;
 }
 
 
@@ -677,7 +677,7 @@ body.viewer-open{
 }
 
 .section-label{
-    color: #eade5e;
+    color: #fbb81c;
     font-size: 13px;
     font-weight: 600;
     letter-spacing: 2px;
@@ -691,11 +691,11 @@ body.viewer-open{
 }
 
 .about-content h2 span{
-    color: #efe366;
+    color: #fbce1c;
 }
 .about-content h3{
     font-size: 20px;
-    color: #f3e472;
+    color: #fbce1c;
     margin-bottom: 20px;
 }
 
@@ -1489,14 +1489,14 @@ body.auth-modal-open {
 
 /* sign up button */
 .signup-btn {
-    background: linear-gradient(135deg, #5a1c8d, #621ca4);
+    background: linear-gradient(135deg, #721ccd, #b439ed);
     color: #ffffff;
     border: 1px solid transparent;
     box-shadow: 0 3px 12px rgba(124, 58, 237, 0.25);
 }
 
 .signup-btn:hover {
-    background: linear-gradient(135deg, #5b2f81, #a855f7);
+    background: linear-gradient(135deg, #7a27c3, #a855f7);
     box-shadow: 0 5px 18px rgba(139, 92, 246, 0.4);
     transform: translateY(-2px);
 }
@@ -3041,4 +3041,20 @@ header {
 
     font-size: 11px;
     font-weight: bold;
+}
+
+.filter-btn,
+.artist-filter-btn,
+.filter-btn:hover,
+.artist-filter-btn:hover,
+.filter-btn.active,
+.artist-filter-btn.active {
+  border-radius: 12px;
+  border-color: #facc1578;
+}
+/* solid highlighted borders, no glow */
+.art-card
+{
+  border-color: #fac415 !important;
+  box-shadow: none !important;
 }

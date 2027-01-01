@@ -1,6 +1,8 @@
+import "../features/session.js";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import "../styles/style.css";
+import "../styles/auth.css";
 import "../styles/carousel.css";
 import Header from "../components/home/Header.jsx";
 import Home from "../components/home/Home.jsx";

@@ -1,3 +1,4 @@
+import { forgetLogin } from "./session.js";
 const API_BASE = "https://e-arth-backend.onrender.com/api";
 
 const statsElements = {
@@ -16,6 +17,7 @@ const logoutButton = document.getElementById("logout-button");
 
 logoutButton.addEventListener("click", () => {
     sessionStorage.removeItem("earthToken");
+    forgetLogin();
     sessionStorage.removeItem("earthUser");
 
     window.location.href = "index.html";

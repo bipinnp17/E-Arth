@@ -1,0 +1,81 @@
+#auth-modal {
+  background: rgba(10, 4, 24, 0.75);
+  backdrop-filter: blur(8px);
+}
+#auth-modal .auth-modal-content {
+  border: 1px solid transparent;
+  border-radius: 22px;
+  color: #f5f0ff;
+  background:
+    linear-gradient(160deg, #1d0b3a, #0e0720) padding-box,
+    linear-gradient(135deg, #a855f7, #facc15, #a855f7) border-box;
+  
+  animation: auth-pop 0.35s ease-out;
+}
+#auth-modal #auth-title {
+  font-size: 30px;
+  color: transparent;
+  background: linear-gradient(90deg, #fcea84, #fdb147);
+  background-clip: text;
+  -webkit-background-clip: text;
+}
+#auth-modal input:not([type="checkbox"]) {
+  background: #ffffff0d;
+  color: #fff;
+  border: 1px solid #6d28d9;
+  border-radius: 10px;
+}
+#auth-modal input:focus {
+  outline: none;
+  border-color: #facc15;
+  box-shadow: 0 0 0 3px #facc1540;
+}
+#auth-modal #auth-submit,
+#auth-modal #verify-otp-btn {
+  background: linear-gradient(90deg, #7c3aed, #a855f7, #facc15);
+  background-size: 200% 100%;
+  color: #fff;
+  font-weight: 700;
+  border: 0;
+  border-radius: 10px;
+  transition:
+    background-position 0.4s,
+    transform 0.2s;
+}
+#auth-modal #auth-submit:hover,
+#auth-modal #verify-otp-btn:hover {
+  background-position: 100% 0;
+  color: #1d0b3a;
+  transform: translateY(-2px);
+}
+#auth-modal #auth-switch-btn {
+  color: #fde047;
+}
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+  font-size: 14px;
+}
+#auth-modal .remember input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: #facc15;
+}
+#auth-modal [hidden] {
+  display: none !important;
+}
+@keyframes auth-pop {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+}
+
+#auth-modal,
+#auth-modal .auth-modal-content {
+  scrollbar-width: thin;
+  scrollbar-color: #a855f7 transparent;
+}

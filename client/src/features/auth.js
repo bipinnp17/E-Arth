@@ -1,12 +1,8 @@
+import { rememberLogin, forgetLogin } from "./session.js";
 import { API_BASE } from "./gallery.js";
 import { loadUnreadMessageCount } from "./messageBadge.js";
 import { loadCommunityMembers } from "./community.js";
 
-
-
-/* ==============================
-   E-Arth Authentication (too long to type, so pasting ><)
-============================== */
 
 export const authModal = document.getElementById("auth-modal");
 export const loginBtn = document.getElementById("login-btn");
@@ -207,6 +203,7 @@ authForm?.addEventListener("submit", async (event) => {
         loadUnreadMessageCount();
 
         authMessage.style.color = "#86efac";
+        rememberLogin();
         authMessage.textContent = "Login successful!";
 
         closeAuthModal();
@@ -371,6 +368,7 @@ export function updateAuthNavbar() {
     } catch (error) {
         sessionStorage.removeItem("earthUser");
         sessionStorage.removeItem("earthToken");
+        forgetLogin();
         updateAuthNavbar();
         return;
     }
@@ -391,6 +389,7 @@ export function updateAuthNavbar() {
     signupItem.querySelector(".logout-btn")
         .addEventListener("click", () => {
             sessionStorage.removeItem("earthToken");
+            forgetLogin();
             sessionStorage.removeItem("earthUser");
             loadCommunityMembers();
 

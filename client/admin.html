@@ -1,5 +1,3 @@
-
-<!--this one is pasted, sorry, too long, tired of repeating-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,84 +6,12 @@
     <meta name="theme-color" content="#0e0e16">
     <title>E-Arth | Admin Dashboard</title>
 
-    <link rel="stylesheet" href="admin.css">
+    
 
-</head>
+<style>#root{display:contents}</style></head>
 <body>
-    <header class="admin-header">
-        <a href="index.html" class="admin-logo">
-            <span>E</span>-Arth
-        </a>
+<div id="root"></div>
 
-        <div class="admin-header-right">
-            <span id="admin-username">Administrator</span>
-            <button id="logout-button" class="logout-button" type="button">
-                Log out
-            </button>
-        </div>
-    </header>
-
-    <main class="admin-container">
-        <section class="dashboard-heading">
-            <div>
-                <p class="eyebrow">CONTROL CENTER</p>
-                <h1>Admin Dashboard</h1>
-                <p class="subtitle">
-                    Manage community artwork and review submissions.
-                </p>
-            </div>
-
-            <button id="refresh-button" class="secondary-button" type="button">
-                Refresh data
-            </button>
-        </section>
-
-        <p id="dashboard-message" role="status" aria-live="polite"></p>
-
-        <section class="stats-grid" aria-label="Artwork statistics">
-            <article class="stat-card">
-                <span class="stat-label">Total Artworks</span>
-                <strong id="stat-total">—</strong>
-                <span class="stat-detail">Community submissions</span>
-            </article>
-
-            <article class="stat-card pending-stat">
-                <span class="stat-label">Pending Review</span>
-                <strong id="stat-pending">—</strong>
-                <span class="stat-detail">Awaiting moderation</span>
-            </article>
-
-            <article class="stat-card approved-stat">
-                <span class="stat-label">Approved</span>
-                <strong id="stat-approved">—</strong>
-                <span class="stat-detail">Published artworks</span>
-            </article>
-
-            <article class="stat-card rejected-stat">
-                <span class="stat-label">Rejected</span>
-                <strong id="stat-rejected">—</strong>
-                <span class="stat-detail">Not approved</span>
-            </article>
-        </section>
-
-        <section class="submissions-section">
-            <div class="section-heading">
-                <div>
-                    <p class="eyebrow">COMMUNITY</p>
-                    <h2>Pending Submissions</h2>
-                </div>
-                <span id="pending-count" class="count-badge">0 pending</span>
-            </div>
-
-            <div id="pending-artworks" class="pending-artworks">
-                <p class="empty-state">Loading submissions...</p>
-            </div>
-        </section>
-    </main>
-
-    <footer class="admin-footer">
-        E-Arth · Art deserves a place to shine.
-    </footer>
-    <script src="admin.js" defer></script>
+<script type="module" src="/src/pages/admin.jsx"></script>
 </body>
 </html>

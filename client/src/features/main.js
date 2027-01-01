@@ -1,0 +1,25 @@
+import "./carousel.js";
+import "./gallery.js";
+import "./artistGallery.js";
+import "./likes.js";
+import "./comments.js";
+import "./viewer.js";
+import "./navigation.js";
+import "./auth.js";
+import "./deleteConfirm.js";
+import "./artworkSubmit.js";
+import "./community.js";
+import "./messageBadge.js";
+import { loadPublicArtworks } from "./gallery.js";
+import { updateArtistGallery } from "./artistGallery.js";
+import { updateAuthNavbar } from "./auth.js";
+import { loadUnreadMessageCount } from "./messageBadge.js";
+import { loadCommunityMembers } from "./community.js";
+import { loadMyArtworks } from "./artworkSubmit.js";
+
+loadPublicArtworks();
+updateArtistGallery();
+updateAuthNavbar();
+loadUnreadMessageCount();
+loadCommunityMembers();
+loadMyArtworks();

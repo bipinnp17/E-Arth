@@ -1,0 +1,68 @@
+/* Layout and arrows only: the cards keep your original style from style.css */
+.carousel {
+  position: relative;
+}
+.carousel .gallery-container,
+.carousel .artist-gallery-container {
+  --gap: 25px;
+  --columns: 5;
+  display: flex;
+  gap: var(--gap);
+  overflow-x: auto;
+  padding: 12px 0 30px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+.carousel .gallery-container {
+  --gap: 15px;
+}
+.carousel .art-card {
+  flex: 0 0 220px;        
+  height: 250px;          
+  scroll-snap-align: start;
+}
+
+.carousel .art-card img {
+  height: 180px;          
+}
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 2;
+  width: 36px;
+  height: 48px;
+  border: 1px solid #62460e;
+  border-radius: 8px;
+  background: #0c0b05e6;
+  color: #fff;
+  font-size: 28px;
+  cursor: pointer;
+}
+.carousel-arrow.prev {
+  left: -12px;
+}
+.carousel-arrow.next {
+  right: -12px;
+}
+.carousel-arrow[hidden] {
+  display: none;
+}
+@media (max-width: 868px) {
+  .carousel .gallery-container,
+  .carousel .artist-gallery-container {
+    --columns: 3;
+  }
+}
+@media (max-width: 620px) {
+  .carousel .gallery-container,
+  .carousel .artist-gallery-container {
+    --columns: 2;
+  }
+}
+@media (max-width: 480px) {
+  .carousel .gallery-container,
+  .carousel .artist-gallery-container {
+    --columns: 1;
+  }
+}

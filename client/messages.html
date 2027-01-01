@@ -4,33 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Messages | E-Arth</title>
-    <link rel="stylesheet" href="style.css">
-</head>
+    
+<style>#root{display:contents}</style></head>
 <body>
-    <main class="messages-page">
-        <header class="messages-header">
-            <a href="index.html" class="back-btn">🡰</a>
-            <h1>Messages</h1>
-
-        </header>
-        <section class="messages-container">
-
-            <aside class="conversations-panel">
-                <h2>Your Conversations</h2>
-                <div id="conversation-list"></div>
-            </aside>
-            <section class="chat-panel">
-                <div id="chat-placeholder">
-                    <h2>Select a conversation</h2>
-                    <p>Your messages will appear here.</p>
-
-                </div>
-            </section>
-
-        </section>
-
-    </main>
-    <script src="https://e-arth-backend.onrender.com/socket.io/socket.io.js"></script>
-    <script src="messages.js"></script>
+<div id="root"></div>
+<script src="https://e-arth-backend.onrender.com/socket.io/socket.io.js"></script>
+<script type="module" src="/src/pages/messages.jsx"></script>
 </body>
 </html>

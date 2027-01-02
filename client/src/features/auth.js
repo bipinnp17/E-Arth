@@ -205,6 +205,7 @@ authForm?.addEventListener("submit", async (event) => {
         authMessage.style.color = "#86efac";
         rememberLogin();
         authMessage.textContent = "Login successful!";
+        setTimeout(() => window.location.reload(), 600);
 
         closeAuthModal();
 

@@ -11,7 +11,8 @@ import { createArtwork,
     getPendingArtworks,
     approveArtwork,
     rejectArtwork,
-    getArtworkStats
+    getArtworkStats,
+    getPersonalArtworks
  } from "../controllers/artworkController.js";
 
 const router = express.Router();
@@ -26,6 +27,7 @@ router.get(
 
 //public approved artworks
 router.get("/", getPublicArtworks)
+router.get("/personal", getPersonalArtworks);
 
 router.get(
     "/admin/pending",

@@ -1,11 +1,15 @@
+import { watchConversation } from "./chatExtras.js";
+import "./chatBackground.js";
+
 const token = sessionStorage.getItem("earthToken");
 const currentUser = JSON.parse(sessionStorage.getItem("earthUser"));
 
 if (!token || !currentUser) {
   window.location.href = "index.html";
 }
-const API_URL = "https://e-arth-backend.onrender.com/api";
-const socket = io("https://e-arth-backend.onrender.com", {
+const SERVER = import.meta.env.DEV ? "http://localhost:5000" : "https://e-arth-backend.onrender.com";
+const API_URL = `${SERVER}/api`;
+const socket = io(SERVER, {
     auth: {
         token: token
     }
@@ -21,7 +25,7 @@ socket.on("connect_error", (error) => {
 
 socket.on("newMessage", (message) => {
     console.log("NEW REAL-TIME MESSAGE:", message);
-    // Update the conversation preview
+    // update the conversation preview
     const conversationItem = document.querySelector(
         `[data-conversation-id="${message.conversation}"]`
     );
@@ -31,8 +35,11 @@ socket.on("newMessage", (message) => {
     if (preview) {
         preview.textContent = message.text;
     }
+    if (String(message.conversation) !== String(activeConversationId)) {
+        conversationItem?.classList.add("unread");
+    }
 
-    // Display the message only if its conversation is currently open
+    // display the message only if its conversation is currently open
     if (String(message.conversation) !== String(activeConversationId)) {
         return;
     }
@@ -108,12 +115,18 @@ async function loadConversations() {
           : "No message yet";
 
         conversationItem.dataset.conversationId = conversation._id;
+        const last = conversation.lastMessage;
+        const myId = String(currentUser.id);
+        if (last && String(last.sender) !== myId && !last.readBy?.some((id) => String(id) === myId)) {
+            conversationItem.classList.add("unread");
+        }
         conversationItem.addEventListener("click", () => {
             document.querySelectorAll(".conversation-item").forEach((item) => {
                 item.classList.remove("active");
 
             });
             conversationItem.classList.add("active");
+            conversationItem.classList.remove("unread");
           openConversation(conversation._id, otherUser);
         });
 
@@ -159,7 +172,7 @@ async function openConversation(conversationId, otherUser) {
 
   chatPanel.innerHTML = `
         <div class="chat-header">
-            <h2>${otherUser.username}</h2>
+            <h2></h2>
         </div>
 
         <div id="messages-list"></div>
@@ -178,6 +191,8 @@ async function openConversation(conversationId, otherUser) {
         <button type="submit">Send</button>
     </form>
     `;
+
+    chatPanel.querySelector(".chat-header h2").textContent = otherUser.username;
 
   try {
     const response = await fetch(`${API_URL}/messages/${conversationId}`, {
@@ -218,6 +233,7 @@ async function openConversation(conversationId, otherUser) {
       });
     }
 
+    watchConversation(conversationId, result.unreadIds);
     const messageForm = document.getElementById("message-form");
 
     messageForm.addEventListener("submit", async (event) => {

@@ -2,7 +2,9 @@ import { attachArtworkViewer } from "./viewer.js";
 
 
 // Gallery filters and dynamic artworks
-export const API_BASE = "https://e-arth-backend.onrender.com/api";
+export const API_BASE = import.meta.env.DEV
+  ? "http://localhost:5000/api"
+  : "https://e-arth-backend.onrender.com/api";
 
 export const galleryContainer = document.querySelector(".gallery-container");
 export const filterButtons = document.querySelectorAll(".filter-btn");

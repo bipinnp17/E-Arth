@@ -1,4 +1,6 @@
+import "./effects.js";
 import "./carousel.js";
+import "./personalUpload.js";
 import "./gallery.js";
 import "./artistGallery.js";
 import "./likes.js";

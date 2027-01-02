@@ -116,6 +116,11 @@ export const getMessages = async (req, res) => {
                 message: "Conversation not found."
             });
         }
+        const unreadIds = await Message.find({
+            conversation: conversationId,
+            sender: { $ne: currentUserId },
+            readBy: { $ne: currentUserId }
+        }).distinct("_id");
 
         await Message.updateMany(
             {
@@ -144,6 +149,7 @@ export const getMessages = async (req, res) => {
         return res.status(200).json({
             success:true,
             messages,
+            unreadIds,
             currentPage: page,
             hasMore: skip + messages.length < await Message.countDocuments({
                 conversation: conversationId

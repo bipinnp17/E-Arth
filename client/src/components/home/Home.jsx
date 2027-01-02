@@ -3,7 +3,10 @@ export default function Home() {
     <section id={"home"} className={"hero"}>
       <div className={"hero-content"}>
         <div className={"logo-container"}>
-          <img src={"/images/brand/earth-large.webp"} alt={"E-Arth logo"} />
+          <img src={"/images/brand/earth-large.webp"} alt={"E-Arth logo"} 
+          
+          />
+        
         </div>
         <h1>
           {" \"Earth Without "}

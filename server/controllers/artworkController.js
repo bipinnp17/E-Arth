@@ -221,7 +221,7 @@ export const deleteArtwork = async (req, res) => {
 
 export const createPersonalArtwork = async (req, res) => {
     try {
-        const { title, description, imageUrl, category } = req.body || {};
+        const { title, description, imageUrl, imagePublicId, category } = req.body || {};
 
         if (!title || !imageUrl || !category) {
             return res.status(400).json({
@@ -231,11 +231,8 @@ export const createPersonalArtwork = async (req, res) => {
         }
 
         
-        if (!/^images\/[a-zA-Z0-9_\-. ]+\.(png|jpe?g|webp|gif)$/i.test(imageUrl)) {
-            return res.status(400).json({
-                success: false,
-                message: "Please provide a valid local image path."
-            });
+        if (!imageUrl.startsWith("https://res.cloudinary.com/")) {
+            return res.status(400).json({ success: false, message: "Invalid image URL." });
         }
 
         const artwork = await Artwork.create({
@@ -268,6 +265,20 @@ export const createPersonalArtwork = async (req, res) => {
             success: false,
             message: "Failed to register personal artwork."
         });
+    }
+};
+
+export const getPersonalArtworks = async (req, res) => {
+    try {
+        const artworks = await Artwork.find({
+            artworkCollection: "personal",
+            status: "approved",
+            imageUrl: /^https:/  
+        }).sort({ createdAt: 1 });
+        res.json({ success: true, data: { artworks } });
+    } catch (error) {
+        console.error("Get personal artworks error:", error);
+        res.status(500).json({ success: false, message: "Could not load artworks." });
     }
 };
 

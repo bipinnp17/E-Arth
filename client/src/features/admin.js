@@ -1,5 +1,7 @@
 import { forgetLogin } from "./session.js";
-const API_BASE = "https://e-arth-backend.onrender.com/api";
+const API_BASE = import.meta.env.DEV
+  ? "http://localhost:5000/api"
+  : "https://e-arth-backend.onrender.com/api";
 
 const statsElements = {
     total: document.getElementById("stat-total"),

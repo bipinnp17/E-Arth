@@ -1,3 +1,4 @@
+import { clearedAt } from "./clearSubmissions.js";
 import { openAuthModal } from "./auth.js";
 import { API_BASE } from "./gallery.js";
 
@@ -173,7 +174,8 @@ export async function loadMyArtworks() {
                 result.message || "Could not load your submissions."
             );
         }
-        const artworks = result.data.artworks || [];
+        const artworks = (result.data.artworks || [])
+            .filter((artwork) => new Date(artwork.createdAt).getTime() > clearedAt());
         myArtworksList.replaceChildren();
 
         if (artworks.length === 0) {

@@ -1944,7 +1944,7 @@ body.auth-modal-open {
 }
 
 #artist-collection h2 {
-    text-align: center;
+    text-align:start;
     font-size: clamp(2rem, 5vw, 2.7rem);
     font-weight: 900;
     color: #facc15;
@@ -1953,7 +1953,7 @@ body.auth-modal-open {
 }
 
 #artist-collection .gallery-intro {
-    text-align: center;
+    text-align: start;
     color: #b9b6cb;
     margin-bottom: 35px;
 }
@@ -3066,3 +3066,14 @@ header {
     font-weight: 800;
 }
 
+/* Your Submissions heading */
+.my-artworks-section {
+  margin-top: 40px;
+}
+
+.my-artworks-section > h2,
+.my-artworks-section > h3 {
+  color: #facc15;
+  font-size: 2rem;
+  font-weight: 800;
+}

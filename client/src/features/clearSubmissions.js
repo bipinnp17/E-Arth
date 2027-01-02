@@ -22,3 +22,13 @@ button.addEventListener("click", () => {
   localStorage.setItem(key(), Date.now());
   loadMyArtworks();
 });
+
+// reload the submissions as soon as someone logs in or out
+let lastToken = sessionStorage.getItem("earthToken");
+
+setInterval(() => {
+  const token = sessionStorage.getItem("earthToken");
+  if (token === lastToken) return;
+  lastToken = token;
+  loadMyArtworks();
+}, 300);
